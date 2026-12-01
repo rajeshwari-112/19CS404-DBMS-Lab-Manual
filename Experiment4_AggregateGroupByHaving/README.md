@@ -38,124 +38,349 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+How many medical records were created in each month?
+
+Sample table:MedicalRecords Table
+
+
+
+For example:
+
+Result
+Month       TotalRecords
+----------  ------------
+2023-12     2
+2024-01     6
+2024-02     2
+
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT strftime('%Y-%m',Date) AS Month,
+COUNT(RecordID) AS TotalRecords
+FROM MedicalRecords
+GROUP BY strftime('%Y-%m',Date)
+ORDER BY Month ASC;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="705" height="505" alt="image" src="https://github.com/user-attachments/assets/efd94e15-c11e-4902-9c0f-3e74dbff5a19" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+How many prescriptions were written by each doctor?
+
+Sample tablePrescriptions Table
+
+
+
+For example:
+
+Result
+DoctorID    TotalPrescriptions
+----------  ------------------
+1           1
+2           1
+3           1
+4           1
+5           1
+6           1
+7           1
+8           1
+9           1
+10          1
+
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT DoctorID,COUNT(PrescriptionID) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY DoctorID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="732" height="822" alt="image" src="https://github.com/user-attachments/assets/64eb22f6-f79d-4258-b78e-26e7ac12a665" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+How many appointments are scheduled for each doctor?
+
+Sample table:Appointments Table
+
+
+
+For example:
+
+Result
+DoctorID    TotalAppointments
+----------  -----------------
+3           3
+4           2
+6           1
+7           3
+10          1
+
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT DoctorID,COUNT(AppointmentID) AS TotalAppointments
+FROM Appointments
+GROUP BY DoctorID;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="852" height="700" alt="image" src="https://github.com/user-attachments/assets/a96423d0-efc2-4040-8de8-da7a037601d9" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the average length of email addresses (in characters):
+
+Table: customer
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+city        TEXT
+email       TEXT
+phone       INTEGER
+For example:
+
+Result
+avg_email_length
+----------------
+15.0
+
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT AVG(LENGTH(email)) AS avg_email_length
+FROM customer;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="618" height="372" alt="image" src="https://github.com/user-attachments/assets/b6f11442-4864-4aca-9781-97c38c177ae0" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to find  how many employees work in California?
+
+Table: employee
+
+name        type
+----------  ----------
+id          INTEGER
+name        TEXT
+age         INTEGER
+city        TEXT
+income      INTEGER
+ 
+
+For example:
+
+Result
+employees_in_california
+-----------------------
+2
+
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT COUNT(*)AS employees_in_california
+FROM employee
+WHERE city='California';
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="637" height="371" alt="image" src="https://github.com/user-attachments/assets/8f82cd74-3233-4b7b-a994-0d31b71ed7ca" />
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to find the minimum purchase amount.
+
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+
+----------  ----------  ----------  -----------  -----------
+
+70001       150.5       2012-10-05  3005         5002
+
+70009       270.65      2012-09-10  3001         5005
+
+70002       65.26       2012-10-05  3002         5001
+
+ 
+
+For example:
+
+Result
+MINIMUM
+----------
+65.26
+
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT MIN(purch_amt) AS MINIMUM
+FROM orders;
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="517" height="377" alt="image" src="https://github.com/user-attachments/assets/89a50726-7bc6-4fda-8981-23b4012c20d5" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to find the number of employees whose age is greater than 32.
+
+Sample table: employee
+
+id
+
+name
+
+age
+
+address
+
+salary
+
+1
+
+Paul
+
+32
+
+California
+
+20000
+
+4
+
+Mark
+
+25
+
+Richtown
+
+65000
+
+5
+
+David
+
+27
+
+Texas
+
+85000
+
+ 
+
+For example:
+
+Result
+COUNT
+----------
+5
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT COUNT(*) AS COUNT
+FROM employee
+WHERE age>32;
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="573" height="372" alt="image" src="https://github.com/user-attachments/assets/ee2ce449-ed1c-45be-8496-db2dd0ee7112" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that accomplishes the grouping of data by age, calculates the maximum income for each age group, and includes only those age groups where the maximum income is greater than 2,000,000.
+
+Sample table: employee
+
+
+
+For example:
+
+Result
+age         MAX(income)
+----------  -----------
+35          5000000
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT age, MAX(income)
+FROM employee
+GROUP BY age
+HAVING MAX(income) > 2000000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that accomplishes the grouping of data by age intervals using the expression (age/5)5, calculates the minimum age for each group, and excludes groups where the minimum age is not less than 25.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+age_group   MIN(age)
+----------  ----------
+20          22
+
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT (age/5)*5 AS age_group, MIN(age)
+FROM customer1
+GROUP BY (age/5)*5
+HAVING MIN(age) < 25;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="691" height="376" alt="image" src="https://github.com/user-attachments/assets/ee63fa60-da58-406e-bf24-5d91c2465ad5" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write a SQL query to identify the cities (addresses) where the average salary is greater than Rs. 5000, as per the "customer1" table.
+
+Sample table: customer1
+
+
+
+For example:
+
+Result
+address     AVG(salary)
+----------  -----------
+Bhopal      8500.0
+Indore      10000.0
+Mumbai      6500.0
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT address, AVG(salary)
+FROM customer1
+GROUP BY address
+HAVING AVG (salary) > 5000;
 ```
 
 **Output:**
 
-![Output10](output.png)
-
+<img width="750" height="500" alt="image" src="https://github.com/user-attachments/assets/18033b25-5b47-4d93-ad7a-a2a637670513" />
 
 ## RESULT
 Thus, the SQL queries to implement aggregate functions, GROUP BY, and HAVING clause have been executed successfully.
